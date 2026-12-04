@@ -1,3 +1,4 @@
+import { SUPABASE_URL } from "./supabase/config";
 import type { BookingStatus, BriefStatus, ListingStatus, MediaType, PriceUnit, ProposalStatus, VerificationStatus } from "./types";
 
 export const MEDIA_TYPES: { value: MediaType; label: string; blurb: string }[] = [
@@ -76,5 +77,5 @@ export const statusLabel = (s: AnyStatus) =>
 export const statusClass = (s: AnyStatus) => STATUS_STYLE[s] ?? "bg-stone-200 text-stone-700";
 
 export function publicImageUrl(path: string) {
-  return `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/listing-images/${path}`;
+  return `${SUPABASE_URL}/storage/v1/object/public/listing-images/${path}`;
 }

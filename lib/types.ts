@@ -42,6 +42,7 @@ export interface Listing {
   price: number;
   price_unit: PriceUnit;
   min_units: number;
+  capacity: number;
   specs: Record<string, string>;
   image_paths: string[];
   status: ListingStatus;

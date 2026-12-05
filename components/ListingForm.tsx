@@ -82,6 +82,11 @@ export default function ListingForm({ l, action }: { l?: Listing; action: (fd: F
             <input id="min_units" name="min_units" type="number" min={1} defaultValue={l?.min_units ?? 1} className="input" />
           </div>
         </div>
+        <div className="max-w-md">
+          <label className="label" htmlFor="capacity">Advertisers at the same time</label>
+          <input id="capacity" name="capacity" type="number" min={0} defaultValue={l?.capacity ?? 1} className="input" />
+          <p className="mt-1 text-xs text-muted">1 = exclusive (a static billboard). 6 = a screen rotating six ads. 0 = unlimited (radio spots, print insertions). Days that reach this number show as fully booked.</p>
+        </div>
         <p className="rounded-xl bg-paper p-3 text-xs text-muted">
           This is the price advertisers see and pay. The MFX service fee comes out of it and is never shown to buyers. You&apos;ll see your payout on every booking.
         </p>

@@ -4,6 +4,7 @@ import { getSession } from "@/lib/auth";
 import { mediaLabel, money, number, publicImageUrl, unitShort } from "@/lib/format";
 import type { Listing } from "@/lib/types";
 import MediaGlyph from "@/components/MediaGlyph";
+import AvailabilityCalendar from "@/components/AvailabilityCalendar";
 import { Flash, one, type SP } from "@/components/ui";
 import { requestBooking } from "./actions";
 
@@ -64,6 +65,10 @@ export default async function ListingPage({ params, searchParams }: { params: Pr
             </div>
           </div>
 
+          <div className="mt-8">
+            <AvailabilityCalendar listingId={l.id} month={one(sp.m)} basePath={`/listings/${l.id}`} />
+          </div>
+
           {specs.length > 0 && (
             <div className="mt-8">
               <h2 className="text-xl font-bold">Specifications</h2>
@@ -98,6 +103,7 @@ export default async function ListingPage({ params, searchParams }: { params: Pr
               <span className="text-muted"> / {unitShort(l.price_unit)}</span>
             </p>
             <p className="mt-1 text-xs text-muted">All-inclusive price. No extra fees at checkout.</p>
+            <p className="mt-1 text-xs text-muted">{l.capacity === 1 ? "Exclusive: one advertiser at a time." : l.capacity > 1 ? `Shared: up to ${l.capacity} advertisers at a time.` : ""} <a href="#availability" className="underline">Check availability</a></p>
             <div className="mt-5">
               <Flash error={one(sp.error)} notice={one(sp.notice)} />
             </div>
@@ -111,7 +117,7 @@ export default async function ListingPage({ params, searchParams }: { params: Pr
                 <div className="grid grid-cols-2 gap-3">
                   <div>
                     <label className="label" htmlFor="start">Start</label>
-                    <input id="start" name="start" type="date" required className="input" />
+                    <input id="start" name="start" type="date" required min={new Date().toISOString().slice(0, 10)} className="input" />
                   </div>
                   <div>
                     <label className="label" htmlFor="end">End</label>

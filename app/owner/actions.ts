@@ -64,6 +64,7 @@ function listingPayload(fd: FormData) {
     price: optNum(fd, "price"),
     price_unit: str(fd, "price_unit") || "per_week",
     min_units: Math.max(1, optNum(fd, "min_units") ?? 1),
+    capacity: Math.max(0, optNum(fd, "capacity") ?? 1),
     specs,
   };
 }
@@ -165,4 +166,23 @@ export async function withdrawProposal(fd: FormData) {
   const { error } = await supabase.rpc("set_proposal_status", { p_proposal_id: id, p_status: "withdrawn" });
   if (error) back(`/proposals/${id}`, "error", friendly(error));
   back(`/proposals/${id}`, "notice", "Proposal withdrawn.");
+}
+
+export async function addBlackout(fd: FormData) {
+  const { supabase } = await requireOwner();
+  const id = str(fd, "listing_id");
+  const start = str(fd, "start_date");
+  const end = str(fd, "end_date") || start;
+  if (!start) back(`/owner/listings/${id}#availability`, "error", "Choose the first unavailable date.");
+  const { error } = await supabase.from("listing_blackouts").insert({ listing_id: id, start_date: start, end_date: end });
+  if (error) back(`/owner/listings/${id}`, "error", friendly(error));
+  back(`/owner/listings/${id}`, "notice", "Dates blocked.");
+}
+
+export async function removeBlackout(fd: FormData) {
+  const { supabase } = await requireOwner();
+  const id = str(fd, "listing_id");
+  const { error } = await supabase.from("listing_blackouts").delete().eq("id", str(fd, "id"));
+  if (error) back(`/owner/listings/${id}`, "error", friendly(error));
+  back(`/owner/listings/${id}`, "notice", "Dates unblocked.");
 }
